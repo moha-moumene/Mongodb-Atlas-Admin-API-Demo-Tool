@@ -1,0 +1,21 @@
+# ============================================
+# MongoDB Atlas API Showcase — Docker Compose
+# ============================================
+# Run with: docker compose up
+# No credentials are stored in this file or the image.
+# All API keys are entered in the browser UI at runtime.
+
+services:
+  atlas-showcase:
+    build: .
+    container_name: atlas-api-showcase
+    ports:
+      - "3001:3001"
+    environment:
+      - PORT=3001
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:3001/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
